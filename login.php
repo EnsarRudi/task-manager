@@ -29,11 +29,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Login | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth">
   <h1>Login</h1>
 
-  <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
+  <?php if ($error): ?><p class="error"><?= htmlspecialchars($error) ?></p><?php endif; ?>
 
   <form method="POST">
     <input type="email" name="email" placeholder="Email" required>

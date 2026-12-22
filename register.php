@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $stmt = $pdo->prepare('INSERT INTO users (username, email, password) VALUES (?, ?, ?)');
             $stmt->execute([$username, $email, $hash]);
-            $success = 'Account created!';
+            $success = 'Account created! You can log in now.';
         } catch (PDOException $e) {
             if ($e->getCode() === '23000') {
                 $error = 'Username or email already exists.';
@@ -38,12 +38,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Register | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="auth">
   <h1>Create account</h1>
 
-  <?php if ($error): ?><p><?= htmlspecialchars($error) ?></p><?php endif; ?>
-  <?php if ($success): ?><p><?= htmlspecialchars($success) ?></p><?php endif; ?>
+  <?php if ($error): ?><p class="error"><?= htmlspecialchars($error) ?></p><?php endif; ?>
+  <?php if ($success): ?><p class="success"><?= htmlspecialchars($success) ?></p><?php endif; ?>
 
   <form method="POST">
     <input type="text" name="username" placeholder="Username" maxlength="50" required>
@@ -51,5 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <input type="password" name="password" placeholder="Password" minlength="8" required>
     <button type="submit">Register</button>
   </form>
+
+  <p>Already registered? <a href="login.php">Login</a></p>
 </body>
 </html>

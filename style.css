@@ -1,0 +1,91 @@
+:root {
+  --bg: #0f172a;
+  --card: #1e293b;
+  --border: #334155;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --done: #4ade80;
+  --danger: #f87171;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+h1 { font-size: 32px; }
+h2 { margin: 32px 0 12px; }
+
+a { color: var(--accent); }
+
+form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* Login and register pages */
+.auth { max-width: 400px; }
+.auth form { flex-direction: column; margin: 20px 0; }
+
+input {
+  flex: 1 1 200px;
+  padding: 12px;
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+.auth input { flex: none; }
+
+input::placeholder { color: var(--muted); }
+
+button {
+  padding: 10px 20px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover { opacity: 0.85; }
+
+button[value="delete"] {
+  background: transparent;
+  color: var(--danger);
+  border: 1px solid var(--danger);
+}
+
+.task {
+  background: var(--card);
+  padding: 20px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent);
+}
+
+.task p { color: var(--muted); }
+.task form { margin-top: 12px; }
+
+.task.done { border-left-color: var(--done); }
+.task.done h3 { text-decoration: line-through; color: var(--muted); }
+
+.error { color: var(--danger); }
+.success { color: var(--done); }
