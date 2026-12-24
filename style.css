@@ -89,3 +89,6 @@ button[value="delete"] {
 
 .error { color: var(--danger); }
 .success { color: var(--done); }
+.task a {
+  align-self: center;
+}

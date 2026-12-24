@@ -73,6 +73,7 @@ $tasks = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <input type="hidden" name="task_id" value="<?= $task['id'] ?>">
         <button type="submit" name="action" value="toggle"><?= $task['status'] === 'done' ? 'Undo' : 'Done' ?></button>
         <button type="submit" name="action" value="delete">Delete</button>
+        <a href="edit.php?id=<?= $task['id'] ?>">Edit</a>
       </form>
     </div>
   <?php endforeach; ?>

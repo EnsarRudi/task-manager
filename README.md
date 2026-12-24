@@ -7,7 +7,7 @@ A simple web app where users create an account, log in and manage their own task
 ## Features
 
 - Register, log in and log out
-- Add and delete tasks
+- Add, edit and delete tasks
 - Mark tasks as done or pending
 - Each user sees only their own tasks
 
@@ -34,7 +34,6 @@ A simple web app where users create an account, log in and manage their own task
 
 ## Next steps
 
-- Edit existing tasks
 - Add due dates
 - Add CSRF protection to the forms
 
